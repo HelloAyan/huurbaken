@@ -1,6 +1,7 @@
 import "server-only";
 import { env } from "@/config/env";
 import type { Locale } from "@/i18n/routing";
+import { isMailConfigured, sendMail } from "@/lib/mailer";
 import type { Lead } from "./schema";
 
 export type LeadRecord = Omit<Lead, "website"> & {
@@ -20,8 +21,8 @@ export async function deliverLead(lead: LeadRecord): Promise<void> {
   const channels: Promise<void>[] = [];
 
   if (env.LEAD_WEBHOOK_URL) channels.push(postToWebhook(env.LEAD_WEBHOOK_URL, lead));
-  if (env.RESEND_API_KEY && env.LEAD_NOTIFY_EMAIL) {
-    channels.push(sendNotificationEmail(env.RESEND_API_KEY, env.LEAD_NOTIFY_EMAIL, lead));
+  if (isMailConfigured && env.LEAD_NOTIFY_EMAIL) {
+    channels.push(sendNotificationEmail(env.LEAD_NOTIFY_EMAIL, lead));
   }
 
   if (channels.length === 0) {
@@ -49,20 +50,14 @@ async function postToWebhook(url: string, lead: LeadRecord) {
   if (!response.ok) throw new Error(`Webhook responded with ${response.status}`);
 }
 
-async function sendNotificationEmail(apiKey: string, to: string, lead: LeadRecord) {
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: env.LEAD_FROM_EMAIL,
-      to: [to],
-      reply_to: lead.email,
-      subject: `New lead ${lead.reference}: ${lead.propertyType}, ${lead.postcode} ${lead.country}`,
-      text: formatLeadAsText(lead),
-    }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+function sendNotificationEmail(to: string, lead: LeadRecord) {
+  return sendMail({
+    to,
+    // Answering the email goes straight to the owner.
+    replyTo: lead.email,
+    subject: `New lead ${lead.reference}: ${lead.propertyType}, ${lead.postcode} ${lead.country}`,
+    text: formatLeadAsText(lead),
   });
-  if (!response.ok) throw new Error(`Resend responded with ${response.status}`);
 }
 
 export function formatLeadAsText(lead: LeadRecord): string {

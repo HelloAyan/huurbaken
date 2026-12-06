@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const m=require\\('./.next/server/server-reference-manifest.json'\\); for \\(const [id,v] of Object.entries\\(m.node||{}\\)\\) console.log\\(id, JSON.stringify\\(v\\).slice\\(0,300\\)\\)\")",
+      "Bash(node \"C:/Users/AYANAH~1/AppData/Local/Temp/claude/s/446363398234/scratchpad/mail-e2e.mjs\" \"C:/Users/Ayan Ahmed Rabbi/Downloads/huurbaken\\(1\\)/huurbaken\" 604ec66a5cc933ebe082c0b4459be6969d23852021)"
+    ]
+  }
+}
