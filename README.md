@@ -178,5 +178,3 @@ Every push to `main` redeploys, and GitHub Actions runs the full check (types, l
 - **SEO:** localized titles and descriptions, canonical and `hreflang` links (plus `x-default`), localized sitemap with alternates, Organization and FAQPage structured data, Open Graph and Twitter cards.
 - **Security:** strict security headers, server-side validation of all input, no third-party scripts or fonts.
 - **Responsive:** designed for phone, tablet and desktop. The comparison table stacks below 768 px, the menu collapses below 1024 px.
-#   h u u r b a k e n  
- 
