@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/*
+ * Huurbaken design tokens
+ * ------------------------------------------------------------------
+ * Dusk    #1D3646  brand ground: header, hero, footer
+ * Beacon  #F2B33D  the beacon light: primary actions, lit windows
+ * Ink     #14232B  body text
+ * Plaster #F2F4F3  page background
+ * Canal   #2E6E73  links, icons, focus ring on light ground
+ * Slate   #56676F  secondary text
+ */
+@theme {
+  --font-display: "Funnel Display Variable", "Funnel Display", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Funnel Sans Variable", "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #14232b;
+  --color-dusk: #1d3646;
+  --color-dusk-deep: #152a37;
+  --color-dusk-soft: #2a4c61;
+  --color-dusk-mid: #2f5469;
+  --color-dusk-line: #3a5d72;
+  --color-beacon: #f2b33d;
+  --color-beacon-hover: #f6c65f;
+  --color-beacon-soft: #fbeccb;
+  --color-plaster: #f2f4f3;
+  --color-stone: #e6ebec;
+  --color-line: #d3dadc;
+  --color-slate: #56676f;
+  --color-canal: #2e6e73;
+  --color-danger: #b42318;
+  --color-success: #1f6f46;
+
+  --radius-control: 6px;
+  --radius-card: 14px;
+
+  --animate-light-on: light-on 700ms ease-out both;
+
+  @keyframes light-on {
+    from {
+      fill: var(--color-dusk-deep);
+    }
+    to {
+      fill: var(--color-beacon);
+    }
+  }
+}
+
+/* Type scale: a classic 1.25 ratio, fluid between phone and desktop. */
+@utility text-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 640;
+}
+
+@utility text-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.55rem + 2.8vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-weight: 620;
+}
+
+@utility text-display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.625rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+@utility text-display-sm {
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  font-weight: 600;
+}
+
+@utility text-lead {
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-plaster);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-canal);
+    outline-offset: 3px;
+  }
+
+  /* On dark ground the beacon colour is the visible focus ring. */
+  [data-surface="dark"] :focus-visible {
+    outline-color: var(--color-beacon);
+  }
+
+  /* Light cards placed on dark ground switch back. */
+  [data-surface="light"] :focus-visible {
+    outline-color: var(--color-canal);
+  }
+
+  ::selection {
+    background-color: var(--color-beacon);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
