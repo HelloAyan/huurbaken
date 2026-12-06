@@ -2,7 +2,7 @@
 
 Marketing website for **Huurbaken**, a fictional German company that buys rented homes and apartment buildings directly from their owners. The site has one job: get property owners to leave their details so Huurbaken can contact them.
 
-- **Live:** https://huurbaken.vercel.app <!-- replace with the final URL -->
+- **Live:** https://huurbaken-sr5r.vercel.app
 - **Languages:** Dutch (default) and English, with localized URLs and a language switch on every page
 - **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · next-intl · React Hook Form + Zod · Nodemailer · Vitest
 
@@ -322,7 +322,7 @@ The site is built for [Vercel](https://vercel.com):
 
 1. Push this repository to GitHub.
 2. In Vercel, choose **Add New → Project** and import the repository. The Next.js preset needs no changes.
-3. Add `NEXT_PUBLIC_SITE_URL` (for example `https://huurbaken.vercel.app`) and any lead delivery variables.
+3. Add `NEXT_PUBLIC_SITE_URL` (for this project `https://huurbaken-sr5r.vercel.app`) and any lead delivery variables.
 4. Deploy. Vercel serves the site over HTTPS on a `*.vercel.app` domain.
 
 Every push to `main` redeploys. Any other host that runs Next.js on Node.js 22.18+ works too: run `npm run build`, then `npm start`.
